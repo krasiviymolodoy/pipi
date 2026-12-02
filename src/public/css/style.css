@@ -1,0 +1,761 @@
+/* ============================================================
+   style.css — GAISHI × Hydra
+   Палитра проекта сохранена без изменений.
+   Концепция Hydra: чёрный фон, плавающие rounded-панели,
+   pill-кнопки с круглой стрелкой (через ::after, без правок
+   разметки), Space Grotesk / Work Sans, тонкие бордеры.
+   Blade-файлы менять не нужно — все классы сохранены.
+   ============================================================ */
+@import url('https://cdn.jsdelivr.net/fontsource/css/space-grotesk:vf@latest/index.css');
+@import url('https://cdn.jsdelivr.net/fontsource/css/manrope:vf@latest/index.css');
+@import url('https://cdn.jsdelivr.net/fontsource/css/work-sans:vf@latest/index.css');
+@import url('https://cdn.jsdelivr.net/fontsource/css/golos-text:vf@latest/index.css');
+
+:root {
+    --bg: #0c0c0e;
+    --surface: #141417;
+    --surface-hover: #1d1d22;
+    --border: #232329;
+    --text: #f4f4f6;
+    --muted: #8a8a96;
+    --accent: #e50914;
+
+    --accent-bright: #ff4d57;
+    --accent-soft: rgba(229, 9, 20, 0.14);
+    --radius-panel: 1.75rem;
+    --radius-card: 1.25rem;
+    --radius-pill: 100vw;
+    --font-display: 'Space Grotesk Variable', 'Manrope Variable', sans-serif;
+    --font-body: 'Work Sans Variable', 'Golos Text Variable', sans-serif;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.3s ease-out;
+}
+
+button,
+input {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+::selection {
+    background: var(--accent);
+    color: #ffffff;
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* Скроллбары в палитре проекта */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+}
+
+*::-webkit-scrollbar {
+    width: 10px;
+    height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+    background: var(--bg);
+}
+
+*::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 100vw;
+    border: 2px solid var(--bg);
+}
+
+*::-webkit-scrollbar-thumb:hover {
+    background: var(--accent);
+}
+
+.container {
+    max-width: 1420px;
+    margin: 0 auto;
+    padding: 0 28px;
+}
+
+/* ---------- Шапка ---------- */
+.header {
+    background: rgba(12, 12, 14, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 30;
+}
+
+.header-inner {
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    min-width: 0;
+}
+
+.logo {
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: var(--accent);
+    white-space: nowrap;
+    transition: color 0.2s ease-out;
+}
+
+.logo:hover {
+    color: var(--text);
+}
+
+.nav {
+    display: flex;
+    gap: 26px;
+}
+
+/* Активный пункт — подчёркивание, как в навигации Hydra */
+.nav-link {
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--muted);
+    padding: 4px 0;
+    position: relative;
+    transition: color 0.2s ease-out;
+}
+
+.nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 100%;
+    bottom: -2px;
+    height: 2px;
+    background: var(--accent);
+    transition: right 0.25s var(--ease);
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--text);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    right: 0;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.city-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: var(--radius-pill);
+    transition: color 0.2s ease-out, border-color 0.2s ease-out;
+}
+
+.city-btn:hover {
+    color: var(--text);
+    border-color: #3f3f46;
+}
+
+/* Главная кнопка — пилюля с круглой стрелкой, как «Login / Sign Up ↗» */
+.btn-tickets {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--accent);
+    color: #ffffff;
+    border: 1px solid var(--accent);
+    padding: 5px 5px 5px 18px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background 0.2s ease-out, color 0.2s ease-out, border-color 0.2s ease-out, transform 0.12s ease;
+}
+
+.btn-tickets::after {
+    content: "↗";
+    flex: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.18);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    line-height: 1;
+    transition: background 0.2s ease-out, color 0.2s ease-out;
+}
+
+.btn-tickets:hover {
+    background: var(--text);
+    border-color: var(--text);
+    color: var(--bg);
+}
+
+.btn-tickets:hover::after {
+    background: var(--accent);
+    color: #ffffff;
+}
+
+.btn-tickets:active {
+    transform: scale(0.96);
+}
+
+/* ---------- Панель дат и фильтров: плавающая rounded-панель ---------- */
+.toolbar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-panel);
+    margin: 20px 16px 0;
+    padding: 14px 0;
+}
+
+.toolbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.dates-strip {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    max-width: 100%;
+}
+
+.dates-strip::-webkit-scrollbar {
+    height: 5px;
+}
+
+.date-pill {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 7px 18px;
+    border-radius: var(--radius-pill);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex: none;
+    cursor: pointer;
+    transition: background 0.2s ease-out, border-color 0.2s ease-out, color 0.2s ease-out, transform 0.12s ease;
+}
+
+.date-pill:hover {
+    background: var(--surface-hover);
+    color: var(--text);
+    border-color: #3f3f46;
+}
+
+.date-pill:active {
+    transform: scale(0.95);
+}
+
+.date-pill.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+}
+
+.date-day {
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.date-num {
+    font-size: 11px;
+    opacity: 0.75;
+    margin-top: 1px;
+    line-height: 1.2;
+}
+
+.toolbar-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.filter-chip {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    height: 38px;
+    padding: 0 18px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease-out;
+}
+
+.filter-chip:hover {
+    color: var(--text);
+    border-color: #3f3f46;
+}
+
+.filter-chip.active {
+    background: rgba(229, 9, 20, 0.14);
+    border-color: var(--accent);
+    color: #ff4d57;
+}
+
+/* Поиск с плавным расширением */
+.search-input {
+    width: 220px;
+    height: 38px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    padding: 0 18px;
+    font-size: 13px;
+    color: var(--text);
+    outline: none;
+    transition: width 0.28s var(--ease), border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.search-input::placeholder {
+    color: #52525c;
+}
+
+.search-input:focus {
+    width: 300px;
+    background: #1a1a1f;
+    border-color: var(--accent);
+}
+
+/* ---------- Сетка афиши ---------- */
+.main-content {
+    padding: 32px 0 80px;
+}
+
+.movies-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 28px 18px;
+}
+
+.movie-card {
+    display: block;
+    animation: cardRise 0.45s var(--ease) both;
+}
+
+@keyframes cardRise {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Постер */
+.poster-box {
+    position: relative;
+    aspect-ratio: 2 / 3;
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    margin-bottom: 10px;
+    transition: border-color 0.2s ease, transform 0.25s var(--ease);
+}
+
+.movie-card:hover .poster-box {
+    border-color: #3f3f46;
+    transform: translateY(-4px);
+}
+
+.poster-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Бейджи в верхнем углу постера */
+.badges-row {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    z-index: 2;
+}
+
+.badge-pushkin {
+    background: rgba(18, 14, 28, 0.92);
+    backdrop-filter: blur(4px);
+    border: 1px solid #9333ea;
+    color: #e9d5ff;
+    font-family: var(--font-display);
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.2;
+    padding: 3px 9px;
+    border-radius: var(--radius-pill);
+    box-shadow: 0 0 8px rgba(147, 51, 234, 0.25);
+}
+
+.bank-badge {
+    font-family: var(--font-display);
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 1.2;
+    padding: 3px 9px;
+    border-radius: var(--radius-pill);
+}
+
+/* Фирменные цвета банков — без изменений */
+.bank-sber {
+    background: #21a038;
+    color: #ffffff;
+}
+
+.bank-tbank {
+    background: #ffdd2d;
+    color: #111827;
+}
+
+.bank-vtb {
+    background: #002882;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.bank-alfa {
+    background: #ef3124;
+    color: #ffffff;
+}
+
+.bank-gazprom {
+    background: #0079c2;
+    color: #ffffff;
+}
+
+.bank-raiffeisen {
+    background: #fee600;
+    color: #111827;
+}
+
+.bank-mir {
+    background: #1a1f24;
+    color: #34d399;
+    border: 1px solid rgba(52, 211, 153, 0.35);
+}
+
+/* Выезжающая снизу плашка при наведении */
+.poster-overlay {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 26px 10px 10px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.92), transparent);
+    transform: translateY(100%);
+    transition: transform 0.24s var(--ease);
+    z-index: 3;
+}
+
+.movie-card:hover .poster-overlay,
+.movie-card:focus-within .poster-overlay {
+    transform: translateY(0);
+}
+
+.buy-tag {
+    display: block;
+    background: var(--accent);
+    color: #ffffff;
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 600;
+    text-align: center;
+    padding: 8px 0;
+    border-radius: var(--radius-pill);
+    transition: background 0.2s ease-out, color 0.2s ease-out;
+}
+
+.buy-tag:hover {
+    background: var(--text);
+    color: var(--bg);
+}
+
+.movie-title {
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    line-height: 1.3;
+    transition: color 0.15s ease;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.movie-card:hover .movie-title {
+    color: #ffffff;
+}
+
+.movie-sub {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 3px;
+}
+
+/* Заглушка постера */
+.poster-placeholder {
+    width: 100%;
+    height: 100%;
+    background: var(--surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* Ряд сеансов под карточкой */
+.sessions-row {
+    margin-top: 8px;
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.session-time {
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--muted);
+    background: var(--surface);
+    padding: 4px 11px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border);
+    transition: color 0.18s ease-out, border-color 0.18s ease-out, background 0.18s ease-out;
+}
+
+.session-time:hover {
+    color: var(--accent-bright);
+    border-color: var(--accent);
+    background: var(--accent-soft);
+}
+
+.sessions-more {
+    font-size: 11px;
+    color: var(--muted);
+    padding: 4px;
+}
+
+/* Пустое состояние — dashed-панель, как секции Hydra */
+.empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 60px 24px;
+    border: 1px dashed #3f3f46;
+    border-radius: var(--radius-card);
+    background: var(--surface);
+}
+
+.empty-state h3 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 1.25rem;
+    color: var(--text);
+    margin-bottom: 8px;
+}
+
+.empty-state p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* ---------- Адаптив ---------- */
+@media (max-width: 1280px) {
+    .movies-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 900px) {
+    .movies-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .nav {
+        display: none;
+    }
+
+    .header-left {
+        gap: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .toolbar-inner {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .toolbar-controls {
+        width: 100%;
+    }
+
+    .search-input,
+    .search-input:focus {
+        width: 100%;
+    }
+}
+
+@media (max-width: 540px) {
+    .movies-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px 12px;
+    }
+
+    .container {
+        padding: 0 16px;
+    }
+
+    .toolbar {
+        margin: 12px 12px 0;
+        border-radius: var(--radius-card);
+    }
+
+    .btn-tickets {
+        padding: 5px 5px 5px 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+/* Слон вместо текста GAISHI: размеры для img и inline-svg, hover-анимации не трогаем */
+.logo-img {
+    display: block;
+    height: 32px;
+    width: auto
+}
+
+.logo-inline {
+    display: inline-block;
+    height: 1em;
+    width: auto;
+    vertical-align: -.15em
+}
+
+/* чекбокс внутри пилюли не показываем, пилюля подсвечивается сама */
+.filter-chip input[type="checkbox"] {
+    display: none;
+}
+
+.filter-chip:has(input:checked) {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent-bright);
+}
+
+/* слон при наведении белеет, как раньше белел текст логотипа */
+.logo-img {
+    transition: filter 0.2s ease-out;
+}
+
+.logo:hover .logo-img {
+    filter: brightness(0) invert(1);
+}
+
+/* Пилюля-фильтр: выравниваем текст по центру (для label это нужно явно) */
+.filter-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Чекбокс внутри пилюли не показываем — вместо него подсвечивается сама пилюля */
+.filter-chip input[type="checkbox"] {
+    display: none;
+}
+
+.filter-chip:has(input:checked) {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent-bright);
+}

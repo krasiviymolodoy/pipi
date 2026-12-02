@@ -1,0 +1,314 @@
+
+.auth-body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg);
+    background-image: radial-gradient(circle at 50% 0%, rgba(229, 9, 20, 0.08) 0%, transparent 55%);
+}
+
+/* Верхняя полоса */
+.auth-header {
+    height: 64px;
+    padding: 0 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    border: 1px solid transparent;
+    padding: 7px 16px;
+    border-radius: var(--radius-pill);
+    transition: color 0.2s ease-out, border-color 0.2s ease-out, background 0.2s ease-out;
+}
+
+.back-link:hover {
+    color: var(--text);
+    border-color: var(--border);
+    background: var(--surface);
+}
+
+/* Центрирование карточки */
+.auth-wrapper {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+/* Карточка — акцентная панель на чёрном, как герой Hydra */
+.auth-card {
+    width: 100%;
+    max-width: 410px;
+    background: var(--accent);
+    color: #ffffff;
+    border-radius: var(--radius-panel);
+    padding: 36px 32px;
+    box-shadow: 0 30px 90px rgba(229, 9, 20, 0.16);
+    animation: cardAppear 0.35s var(--ease);
+}
+
+@keyframes cardAppear {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.auth-card :focus-visible {
+    outline-color: #ffffff;
+}
+
+.auth-intro {
+    margin-bottom: 24px;
+}
+
+/* Бейдж — чёрная пилюля, как «New!» у Hydra */
+.auth-badge {
+    display: inline-block;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 5px 14px;
+    border-radius: var(--radius-pill);
+    margin-bottom: 14px;
+}
+
+.auth-title {
+    font-family: var(--font-display);
+    font-size: 30px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    color: #ffffff;
+    margin-bottom: 8px;
+}
+
+.auth-subtitle {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #ffffff;
+}
+
+/* Табы Вход / Регистрация */
+.auth-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    background: rgba(12, 12, 14, 0.16);
+    border: 1px solid rgba(12, 12, 14, 0.35);
+    padding: 4px;
+    border-radius: var(--radius-pill);
+    margin-bottom: 24px;
+}
+
+.auth-tab {
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 0;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    transition: background 0.2s ease-out, color 0.2s ease-out;
+}
+
+.auth-tab:hover {
+    background: rgba(12, 12, 14, 0.18);
+}
+
+.auth-tab.active {
+    background: var(--bg);
+    color: var(--text);
+}
+
+/* Форма и инпуты */
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group.hidden {
+    display: none;
+}
+
+.label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.form-group label {
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #ffffff;
+}
+
+.forgot-link {
+    font-size: 12px;
+    color: #ffffff;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: opacity 0.15s;
+}
+
+.forgot-link.hidden {
+    display: none;
+}
+
+.forgot-link:hover {
+    opacity: 0.8;
+}
+
+/* Hydra-инпуты: только нижняя линия */
+.auth-input {
+    width: 100%;
+    height: 42px;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 0;
+    padding: 0 2px;
+    font-size: 15px;
+    color: #ffffff;
+    caret-color: #ffffff;
+    outline: none;
+    transition: border-color 0.2s ease-out, box-shadow 0.2s ease-out;
+}
+
+.auth-input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.auth-input:hover {
+    border-bottom-color: rgba(255, 255, 255, 0.75);
+}
+
+.auth-input:focus,
+.auth-input:focus-visible {
+    border-bottom-color: #ffffff;
+    box-shadow: 0 1px 0 #ffffff;
+    outline: none;
+}
+
+.auth-input:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 1000px var(--accent) inset;
+    -webkit-text-fill-color: #ffffff;
+    caret-color: #ffffff;
+}
+
+/* Кнопка — чёрная пилюля с круглой стрелкой, как «Get started for free ↗».
+   Стрелка сделана через ::after — разметку менять не нужно. */
+.btn-submit {
+    margin-top: 6px;
+    width: 100%;
+    height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    background: var(--bg);
+    color: var(--text);
+    border: none;
+    border-radius: var(--radius-pill);
+    padding: 6px 6px 6px 22px;
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease-out, color 0.2s ease-out, transform 0.12s ease;
+}
+
+.btn-submit::after {
+    content: "↗";
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    line-height: 1;
+    transition: background 0.2s ease-out, color 0.2s ease-out;
+}
+
+.btn-submit:hover {
+    background: #ffffff;
+    color: var(--bg);
+}
+
+.btn-submit:hover::after {
+    background: var(--accent);
+    color: #ffffff;
+}
+
+.btn-submit:active {
+    transform: scale(0.98);
+}
+
+/* Ошибки — читаемые чёрные пилюли на акцентном фоне */
+.auth-card .form-error {
+    display: inline-block;
+    align-self: flex-start;
+    background: var(--bg);
+    color: #ffffff;
+    font-size: 12px;
+    padding: 4px 12px;
+    border-radius: var(--radius-pill);
+    margin-top: 6px;
+}
+
+/* Нижняя ссылка */
+.auth-footer {
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(12, 12, 14, 0.3);
+    text-align: center;
+}
+
+.guest-link {
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 500;
+    color: #ffffff;
+    transition: opacity 0.15s ease;
+}
+
+.guest-link:hover {
+    opacity: 0.8;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+@media (max-width: 540px) {
+    .auth-header { padding: 0 16px; }
+    .auth-card { padding: 28px 22px; border-radius: var(--radius-card); }
+    .auth-title { font-size: 26px; }
+}
