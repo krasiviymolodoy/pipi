@@ -1,5 +1,4 @@
 <?php
-// app/Http/Controllers/Admin/SessionController.php
 
 namespace App\Http\Controllers\Admin;
 
@@ -53,9 +52,7 @@ class SessionController extends Controller
         return redirect()->route('admin.sessions.index')->with('success', 'Сеанс удалён.');
     }
 
-    /**
-     * Конец сеанса считаем сами: длительность фильма + реклама из конфига.
-     */
+
     private function buildData(Request $request): array
     {
         $request->validate([

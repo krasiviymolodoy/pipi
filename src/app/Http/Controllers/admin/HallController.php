@@ -61,7 +61,6 @@ class HallController extends Controller
             'cols.max'      => 'Максимум 40 мест в ряду.',
         ]);
 
-        // Схема зала хранится в stat_chair — так исторически устроена таблица
         return [
             'name'       => $request->input('name'),
             'stat_chair' => [

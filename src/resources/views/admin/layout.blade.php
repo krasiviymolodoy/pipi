@@ -5,8 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Админка') — КАДР</title>
+    <link rel="icon" href="{{ asset('favicon.ico') }}">
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
     <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/pagination.css') }}">
 </head>
 <body>
 
@@ -30,11 +32,11 @@
 
         <main class="admin-main">
             @if(session('success'))
-                <div class="alert alert-success">{{ session('success') }}</div>
+                <div class="alert ok">{{ session('success') }}</div>
             @endif
 
             @if($errors->any())
-                <div class="alert alert-error">{{ $errors->first() }}</div>
+                <div class="alert err">{{ $errors->first() }}</div>
             @endif
 
             @yield('content')

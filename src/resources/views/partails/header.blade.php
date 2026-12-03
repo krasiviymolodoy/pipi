@@ -12,8 +12,6 @@
                 <a href="{{ route('movies.index') }}"
                    class="nav-link {{ request()->routeIs('movies.index') ? 'active' : '' }}">Афиша</a>
                 <a href="#" class="nav-link">Кинотеатры</a>
-                <a href="#" class="nav-link">Спецпоказы</a>
-                <a href="#" class="nav-link">Клуб</a>
             </nav>
         </div>
 

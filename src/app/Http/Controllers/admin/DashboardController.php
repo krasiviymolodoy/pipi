@@ -1,6 +1,5 @@
 <?php
-// app/Http/Controllers/Admin/DashboardController.php
-// Обзор + работа с билетами.
+// Здесь только обзор админки и работа с билетами
 
 namespace App\Http\Controllers\Admin;
 
@@ -15,11 +14,10 @@ class DashboardController extends Controller
     public function index(Request $request)
     {
         $status = $request->query('status');
-        $allowed = array_keys(config('cinema.statuses'));
 
-        $query = Ticket::query()->with(['session.movie', 'session.hall', 'user']);
+        $query = Ticket::with(['session.movie', 'session.hall', 'user']);
 
-        if (in_array($status, $allowed, true)) {
+        if (in_array($status, ['active', 'used', 'cancelled'], true)) {
             $query->where('status', $status);
         }
 
@@ -54,7 +52,7 @@ class DashboardController extends Controller
     }
 
     /**
-     * Отмена освобождает место — его снова можно купить.
+     * Отменить билет — место снова становится свободным.
      */
     public function cancel(Ticket $ticket)
     {

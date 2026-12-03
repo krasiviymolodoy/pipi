@@ -1,0 +1,83 @@
+/* public/css/pagination.css
+   Своя пагинация для админки. Никаких ul/li — значит и точек-маркеров не будет.
+   Цвета берутся из переменных style.css. */
+
+.pg {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+}
+
+.pg__count {
+    font-size: 12px;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 100vw;
+    padding: 7px 14px;
+    white-space: nowrap;
+}
+
+.pg__list {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.pg__item {
+    min-width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 11px;
+    border-radius: 100vw;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1;
+    text-decoration: none;
+    transition: color .18s ease, border-color .18s ease, background .18s ease, transform .12s ease;
+}
+
+a.pg__item:hover {
+    color: var(--text);
+    border-color: var(--accent);
+    background: rgba(229, 9, 20, .12);
+    transform: translateY(-1px);
+}
+
+a.pg__item:active { transform: translateY(0) scale(.96); }
+
+a.pg__item:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.pg__item.is-active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+}
+
+.pg__item.is-disabled {
+    opacity: .35;
+    pointer-events: none;
+}
+
+.pg__gap {
+    color: var(--muted);
+    font-size: 12px;
+    padding: 0 2px;
+    user-select: none;
+}
+
+@media (max-width: 640px) {
+    .pg { gap: 8px; }
+    .pg__item { min-width: 30px; height: 30px; padding: 0 9px; font-size: 12px; }
+    .pg__count { padding: 6px 12px; }
+}

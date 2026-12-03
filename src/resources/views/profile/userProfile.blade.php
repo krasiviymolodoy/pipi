@@ -104,10 +104,10 @@
                                             <div class="ticket-movie">{{ $ticket->movie->name ?? 'Фильм удалён' }}</div>
 
                                             <div class="ticket-info">
-                                                <span>📅 {{ $ticket->session->start->format('d.m.Y') }}</span>
-                                                <span>🕐 {{ $ticket->session->timeLabel() }}</span>
-                                                <span>🎬 {{ $ticket->session->hall->name ?? '—' }}</span>
-                                                <span>💺 {{ $ticket->seatLabel() }}</span>
+                                                <span> {{ $ticket->session->start->format('d.m.Y') }}</span>
+                                                <span> {{ $ticket->session->timeLabel() }}</span>
+                                                <span> {{ $ticket->session->hall->name ?? '—' }}</span>
+                                                <span> {{ $ticket->seatLabel() }}</span>
                                             </div>
 
                                             <div class="ticket-info">
@@ -123,7 +123,6 @@
                             </div>
                         @else
                             <div class="tickets-empty">
-                                <div class="empty-icon">🎟</div>
                                 <h3>У вас пока нет билетов</h3>
                                 <p>Выберите фильм на афише и купите билет</p>
                                 <a href="{{ route('movies.index') }}">Перейти к афише</a>

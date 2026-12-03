@@ -1,4 +1,7 @@
-{{-- resources/views/movies/index.blade.php --}}
+
+@php
+    $playing = collect($movies)->filter(fn ($movie) => $movie->sessions->isNotEmpty());
+@endphp
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -16,17 +19,16 @@
     <main class="main-content">
         <div class="container">
             <div class="movies-grid" id="moviesGrid">
-                @forelse($movies as $movie)
+                @forelse ($playing as $movie)
                     @include('partails.movieCard', ['movie' => $movie])
                 @empty
                     <div class="empty-state">
-                        <h3>Фильмы не найдены</h3>
-                        <p>Попробуйте изменить параметры поиска</p>
+                        <h3>На этот день сеансов нет</h3>
+                        <p>Выберите другую дату — расписание составлено на неделю вперёд.</p>
                     </div>
                 @endforelse
             </div>
 
-            {{-- Это пустое состояние показывает фильтр на клиенте --}}
             <div class="empty-state" id="filterEmpty" hidden>
                 <h3>Ничего не найдено</h3>
                 <p>Измените запрос или отключите фильтр</p>
